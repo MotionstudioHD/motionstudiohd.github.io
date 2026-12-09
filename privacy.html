@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Script Motion Studio</title>
+  <meta name="description" content="How Script Motion Studio and this website handle your data.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Script Motion Studio home">
+      <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="#2c2c33" fill="#000"/><circle cx="12" cy="9.5" r="2.8" stroke="#fff"/><path d="M12 12.3v7.4M12 19.7l-3 5.3M12 19.7l3 5.3M12 15l-3.8 2.2M12 15l5-3.4" stroke="#fff"/><path d="M4.5 25.8h23" stroke="#ffc94d"/><path d="M20 9h7M22 12.5h5" stroke="#777"/></svg>
+      Script Motion Studio
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#library">Library</a>
+      <a href="./#pricing">Pricing</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+    <a class="btn sm buy" data-link="checkout" href="./#pricing">Buy <span class="price">$25</span></a>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <h1>Privacy</h1>
+    <p class="meta">Last updated: December 9, 2026</p>
+    <p>Script Motion Studio is built so that your work stays on your computer. This page explains the few things that do leave it.</p>
+
+    <h2>The app</h2>
+    <ul>
+      <li><strong>Your scripts, recordings, projects and videos never leave your computer.</strong> Transcription, scene planning and rendering run locally. Data is stored in <code>Documents\ScriptMotionStudio</code>.</li>
+      <li><strong>License checks.</strong> When you activate a key, and about once a day after that, the app sends your license key, an activation ID, the app version and a one-way hash of your computer's ID to Polar's license service, to confirm the key is valid. Nothing else is sent.</li>
+      <li><strong>Optional AI scene planner.</strong> It's off by default. If you switch it on with your own API key, your script text is sent to the AI provider you chose, under that provider's terms. Your audio is never sent.</li>
+      <li>The app has no analytics, no tracking and no advertising.</li>
+    </ul>
+
+    <h2>Purchases</h2>
+    <p>Payments are processed by <a href="https://polar.sh">Polar</a>, our merchant of record. Polar collects what it needs to take payment, calculate tax and deliver your license key, and handles it under its own <a href="https://polar.sh/legal/privacy">privacy policy</a>. We receive your name, email and order details from Polar so we can support you. We never see your card details.</p>
+
+    <h2>This website</h2>
+    <p>This site is hosted on GitHub Pages. It sets no cookies and runs no analytics. GitHub may log visitors' IP addresses for security, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+
+    <h2>Your choices</h2>
+    <p>To ask about, correct or delete the order information we hold, email <a data-link="support" data-show-value href="#">support</a>.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Motion Studio</span>
+    <nav aria-label="Footer">
+      <a href="download.html">Download</a>
+      <a data-link="portal" href="#">Manage license</a>
+      <a data-link="support" href="#">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/MotionstudioHD">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

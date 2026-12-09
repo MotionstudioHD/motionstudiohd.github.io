@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Script Motion Studio: your script, drawn on every word</title>
+  <meta name="description" content="A Windows app that turns a script and a voiceover into a minimalist line-art animated video, timed to every spoken word. Runs on your PC. $25 once.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Script Motion Studio">
+  <meta property="og:description" content="Your script and voiceover in, a narration-synced line-art video out. On your PC, $25 once.">
+  <meta property="og:image" content="https://motionstudiohd.github.io/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Script Motion Studio home">
+      <svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" stroke="#2c2c33" fill="#000"/><circle cx="12" cy="9.5" r="2.8" stroke="#fff"/><path d="M12 12.3v7.4M12 19.7l-3 5.3M12 19.7l3 5.3M12 15l-3.8 2.2M12 15l5-3.4" stroke="#fff"/><path d="M4.5 25.8h23" stroke="#ffc94d"/><path d="M20 9h7M22 12.5h5" stroke="#777"/></svg>
+      Script Motion Studio
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#library">Library</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn sm buy" data-link="checkout" href="#pricing">Buy <span class="price">$25</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 class="display rise"><span>Your script,</span><span>drawn on</span><span>every word.</span></h1>
+        <p class="lede rise" style="--d:1">Paste a script, drop in your voiceover. Script Motion Studio draws a minimalist line-art video that moves when you speak, on your own PC.</p>
+        <div class="ctas rise" style="--d:2">
+          <a class="btn buy" data-link="checkout" href="#pricing">Buy once <span class="price">$25</span></a>
+          <a class="btn" href="download.html">Try it free</a>
+        </div>
+        <ul class="facts rise" style="--d:3" aria-label="Key facts">
+          <li>Windows 10 and 11</li>
+          <li>No subscription</li>
+          <li>Videos stay on your PC</li>
+        </ul>
+      </div>
+
+      <div class="stage rise" style="--d:2" data-stage>
+        <div class="frame">
+          <div class="screen">
+            <video muted playsinline preload="metadata" poster="media/psychology.jpg" aria-label="Demo video made with Script Motion Studio"></video>
+            <div class="screen-ui">
+              <button class="icon-btn" type="button" data-play aria-label="Play">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="ic-play" d="M4.5 2.8v10.4L13 8z"/><path class="ic-pause" d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z"/></svg>
+              </button>
+              <button class="icon-btn" type="button" data-sound aria-pressed="false" aria-label="Turn sound on">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.8 3.8a6 6 0 0 1 0 8.4"/></svg>
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+        <div class="stage-label"><span>Pick a topic. Every clip below was made by the app, untouched.</span></div>
+        <div class="topics" role="tablist" aria-label="Demo topics">
+          <button class="topic" role="tab" type="button" data-id="psychology" aria-selected="true">Psychology</button>
+          <button class="topic" role="tab" type="button" data-id="space" aria-selected="false">Space</button>
+          <button class="topic" role="tab" type="button" data-id="money" aria-selected="false">Money</button>
+          <button class="topic" role="tab" type="button" data-id="history" aria-selected="false">History</button>
+          <button class="topic" role="tab" type="button" data-id="health" aria-selected="false">Health</button>
+          <button class="topic" role="tab" type="button" data-id="ai" aria-selected="false">AI <small>9:16</small></button>
+        </div>
+        <p class="script" aria-live="off"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 rise" id="how-h">It listens first, then draws.</h2>
+        <p class="lede rise" style="--d:1">Speech recognition on your PC times every word of your voiceover. Scenes cut where your sentences end, and headlines land on the word you stress.</p>
+      </div>
+
+      <figure class="tl rise" style="margin:0" aria-label="Timeline of the Psychology demo: voiceover waveform, word timings and the four scenes the app made">
+        <div class="tl-row">
+          <span>Voiceover</span>
+          <div class="tl-track">
+            <svg class="draw" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 18.0V22.0 M1.5 15.7V24.3 M2.5 7.9V32.1 M3.5 15.5V24.5 M4.5 7.2V32.8 M5.5 9.7V30.3 M6.5 9.7V30.3 M7.5 3.6V36.4 M8.5 9.7V30.3 M9.5 11.4V28.6 M10.5 14.8V25.2 M11.5 17.5V22.5 M17.5 13.5V26.5 M18.5 12.6V27.4 M19.5 8.8V31.2 M20.5 6.5V33.5 M21.5 8.1V31.9 M22.5 13.2V26.8 M23.5 6.9V33.1 M24.5 7.8V32.2 M25.5 19.1V20.9 M26.5 18.9V21.1 M27.5 9.7V30.3 M28.5 13.3V26.7 M29.5 14.1V25.9 M30.5 14.6V25.4 M31.5 14.2V25.8 M33.5 10.8V29.2 M34.5 6.1V33.9 M35.5 11.7V28.3 M36.5 11.7V28.3 M37.5 3.3V36.7 M38.5 15.5V24.5 M39.5 15.0V25.0 M40.5 16.9V23.1 M55.5 18.4V21.6 M56.5 11.5V28.5 M57.5 15.9V24.1 M58.5 12.8V27.2 M59.5 9.7V30.3 M60.5 7.6V32.4 M61.5 15.7V24.3 M62.5 19.1V20.9 M63.5 9.6V30.4 M64.5 2.0V38.0 M65.5 10.5V29.5 M66.5 17.8V22.2 M67.5 9.4V30.6 M68.5 6.0V34.0 M69.5 17.8V22.2 M70.5 13.5V26.5 M71.5 15.1V24.9 M72.5 18.2V21.8 M73.5 11.2V28.8 M74.5 12.8V27.2 M75.5 5.4V34.6 M76.5 10.1V29.9 M77.5 8.8V31.2 M78.5 12.6V27.4 M79.5 10.6V29.4 M80.5 9.0V31.0 M81.5 16.9V23.1 M82.5 15.0V25.0 M83.5 16.2V23.8 M84.5 8.5V31.5 M85.5 15.1V24.9 M86.5 14.4V25.6 M87.5 12.3V27.7 M88.5 11.7V28.3 M89.5 17.1V22.9 M104.5 7.6V32.4 M105.5 16.0V24.0 M106.5 11.4V28.6 M107.5 4.0V36.0 M108.5 9.0V31.0 M109.5 8.1V31.9 M110.5 16.8V23.2 M111.5 17.3V22.7 M112.5 9.7V30.3 M113.5 7.0V33.0 M114.5 12.1V27.9 M115.5 7.6V32.4 M116.5 13.9V26.1 M117.5 13.3V26.7 M119.5 15.0V25.0 M120.5 6.7V33.3 M121.5 12.6V27.4 M122.5 18.4V21.6 M123.5 10.3V29.7 M124.5 16.4V23.6 M125.5 10.3V29.7 M126.5 14.6V25.4 M127.5 12.4V27.6 M128.5 6.3V33.7 M129.5 16.0V24.0 M130.5 19.1V20.9 M131.5 9.6V30.4 M132.5 10.3V29.7 M133.5 8.1V31.9 M134.5 13.2V26.8 M135.5 15.1V24.9 M136.5 19.3V20.7 M149.5 18.0V22.0 M150.5 9.2V30.8 M151.5 13.3V26.7 M152.5 7.8V32.2 M153.5 6.5V33.5 M154.5 12.3V27.7 M155.5 12.1V27.9 M156.5 9.2V30.8 M157.5 6.5V33.5 M158.5 14.1V25.9 M159.5 17.8V22.2 M160.5 13.3V26.7 M161.5 14.1V25.9 M162.5 9.6V30.4 M163.5 16.2V23.8 M164.5 18.4V21.6 M165.5 10.5V29.5 M166.5 12.1V27.9 M167.5 16.4V23.6" stroke="#f3f1ec" stroke-width="1.2" vector-effect="non-scaling-stroke" fill="none"/></svg>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span>Words</span>
+          <div class="tl-track tl-words">
+            <svg viewBox="0 0 1000 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0.0" x2="0.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="25.7" x2="25.7" y1="6" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="93.9" x2="93.9" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="103.0" x2="103.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="118.1" x2="118.1" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="139.3" x2="139.3" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="162.0" x2="162.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="177.1" x2="177.1" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="193.8" x2="193.8" y1="6" y2="24" stroke="#ffc94d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="302.8" x2="302.8" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="314.9" x2="314.9" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="339.1" x2="339.1" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="363.4" x2="363.4" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="383.0" x2="383.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="399.7" x2="399.7" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="410.3" x2="410.3" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="430.0" x2="430.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="446.6" x2="446.6" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="460.3" x2="460.3" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="472.4" x2="472.4" y1="6" y2="24" stroke="#ffc94d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="573.1" x2="573.1" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="585.2" x2="585.2" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="606.4" x2="606.4" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="629.1" x2="629.1" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="645.7" x2="645.7" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="656.3" x2="656.3" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="673.0" x2="673.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="695.7" x2="695.7" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="716.9" x2="716.9" y1="6" y2="24" stroke="#ffc94d" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="823.6" x2="823.6" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="838.8" x2="838.8" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="852.4" x2="852.4" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="863.0" x2="863.0" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="878.1" x2="878.1" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="893.3" x2="893.3" y1="10" y2="24" stroke="rgba(243,241,236,.55)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><line x1="905.4" x2="905.4" y1="6" y2="24" stroke="#ffc94d" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+          </div>
+        </div>
+        <div class="tl-row">
+          <span>Scenes</span>
+          <div class="tl-track tl-scenes"><img src="media/psy-s0.jpg" alt="" loading="lazy" style="position:absolute;top:0;height:100%;left:0.00%;width:22.26%;object-fit:cover;border:1px solid rgba(243,241,236,.55)"><img src="media/psy-s1.jpg" alt="" loading="lazy" style="position:absolute;top:0;height:100%;left:30.28%;width:19.23%;object-fit:cover;border:1px solid rgba(243,241,236,.55)"><img src="media/psy-s2.jpg" alt="" loading="lazy" style="position:absolute;top:0;height:100%;left:57.31%;width:17.56%;object-fit:cover;border:1px solid rgba(243,241,236,.55)"><img src="media/psy-s3.jpg" alt="" loading="lazy" style="position:absolute;top:0;height:100%;left:82.36%;width:9.99%;object-fit:cover;border:1px solid rgba(243,241,236,.55)"></div>
+        </div>
+        <figcaption class="tl-caption"><span>Psychology demo, real timings</span><span class="num">0:00 to 0:13</span></figcaption>
+      </figure>
+
+      <div class="steps">
+        <div class="step rise">
+          <h3 class="h3">Script and voice</h3>
+          <p>Paste or import your script (TXT, DOCX, SRT, VTT) and your recording. Loudness is evened out and silences are found for you.</p>
+        </div>
+        <div class="step rise" style="--d:1">
+          <h3 class="h3">Timed to the word</h3>
+          <p>faster-whisper transcribes on your machine, on the GPU when you have one, and lines the speech up with your script.</p>
+        </div>
+        <div class="step rise" style="--d:2">
+          <h3 class="h3">A storyboard in seconds</h3>
+          <p>Each scene gets a world, characters, objects, a headline, a camera move and sound. Keep it, edit it, or regenerate one scene.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="library" aria-labelledby="lib-h">
+    <div class="wrap lib">
+      <div>
+        <h2 class="h2 rise" id="lib-h">123 things it can draw. Any topic.</h2>
+        <p class="lede rise" style="--d:1;margin-top:1.25rem">Say “rocket” and a rocket lifts off. Say “pyramid” and one is built. The app reads your narration and picks from its own hand-drawn library, so a video about sleep never looks like a video about money.</p>
+        <div class="lib-stills">
+          <img src="media/still-space.jpg" alt="Space scene: ringed planets and a map pin over the Moon, headline EVERY 90 MINUTES" loading="lazy" width="640" height="360">
+          <img src="media/still-history.jpg" alt="History scene: a figure beside a bar for 2,000,000 stones" loading="lazy" width="640" height="360">
+          <img src="media/still-health.jpg" alt="Health scene: a hospital drawn in thin white lines, headline MEDICINE" loading="lazy" width="640" height="360">
+          <img src="media/still-money.jpg" alt="Money scene: four figures and a stack of coins, headline NEVER START" loading="lazy" width="640" height="360">
+        </div>
+      </div>
+      <div class="index rise" style="--d:1">
+        <h3>16 worlds</h3>
+        <p class="worlds">city street <span class="sep" aria-hidden="true">/</span> office <span class="sep" aria-hidden="true">/</span> home <span class="sep" aria-hidden="true">/</span> room <span class="sep" aria-hidden="true">/</span> railway station <span class="sep" aria-hidden="true">/</span> shop <span class="sep" aria-hidden="true">/</span> corridor <span class="sep" aria-hidden="true">/</span> landscape <span class="sep" aria-hidden="true">/</span> road night <span class="sep" aria-hidden="true">/</span> institution <span class="sep" aria-hidden="true">/</span> factory <span class="sep" aria-hidden="true">/</span> classroom <span class="sep" aria-hidden="true">/</span> space <span class="sep" aria-hidden="true">/</span> laboratory <span class="sep" aria-hidden="true">/</span> hospital <span class="sep" aria-hidden="true">/</span> seaside</p>
+        <h3>123 objects</h3>
+        <p>clock <span class="sep" aria-hidden="true">/</span> desk phone <span class="sep" aria-hidden="true">/</span> smartphone <span class="sep" aria-hidden="true">/</span> book <span class="sep" aria-hidden="true">/</span> door <span class="sep" aria-hidden="true">/</span> chair <span class="sep" aria-hidden="true">/</span> desk <span class="sep" aria-hidden="true">/</span> car <span class="sep" aria-hidden="true">/</span> truck <span class="sep" aria-hidden="true">/</span> building <span class="sep" aria-hidden="true">/</span> sign <span class="sep" aria-hidden="true">/</span> box <span class="sep" aria-hidden="true">/</span> money <span class="sep" aria-hidden="true">/</span> document <span class="sep" aria-hidden="true">/</span> laptop <span class="sep" aria-hidden="true">/</span> lightbulb <span class="sep" aria-hidden="true">/</span> arrow <span class="sep" aria-hidden="true">/</span> warning <span class="sep" aria-hidden="true">/</span> coins <span class="sep" aria-hidden="true">/</span> calendar <span class="sep" aria-hidden="true">/</span> trophy <span class="sep" aria-hidden="true">/</span> heart <span class="sep" aria-hidden="true">/</span> magnifier <span class="sep" aria-hidden="true">/</span> key <span class="sep" aria-hidden="true">/</span> lock <span class="sep" aria-hidden="true">/</span> target <span class="sep" aria-hidden="true">/</span> flag <span class="sep" aria-hidden="true">/</span> mountain <span class="sep" aria-hidden="true">/</span> ladder <span class="sep" aria-hidden="true">/</span> tree <span class="sep" aria-hidden="true">/</span> envelope <span class="sep" aria-hidden="true">/</span> paper stack <span class="sep" aria-hidden="true">/</span> hourglass <span class="sep" aria-hidden="true">/</span> brain <span class="sep" aria-hidden="true">/</span> scale <span class="sep" aria-hidden="true">/</span> globe <span class="sep" aria-hidden="true">/</span> chart board <span class="sep" aria-hidden="true">/</span> signpost <span class="sep" aria-hidden="true">/</span> train <span class="sep" aria-hidden="true">/</span> bench <span class="sep" aria-hidden="true">/</span> speech bubble <span class="sep" aria-hidden="true">/</span> question <span class="sep" aria-hidden="true">/</span> rocket <span class="sep" aria-hidden="true">/</span> planet <span class="sep" aria-hidden="true">/</span> satellite <span class="sep" aria-hidden="true">/</span> atom <span class="sep" aria-hidden="true">/</span> flask <span class="sep" aria-hidden="true">/</span> dna <span class="sep" aria-hidden="true">/</span> microscope <span class="sep" aria-hidden="true">/</span> telescope <span class="sep" aria-hidden="true">/</span> pill <span class="sep" aria-hidden="true">/</span> syringe <span class="sep" aria-hidden="true">/</span> medical cross <span class="sep" aria-hidden="true">/</span> heartbeat <span class="sep" aria-hidden="true">/</span> virus <span class="sep" aria-hidden="true">/</span> robot <span class="sep" aria-hidden="true">/</span> chip <span class="sep" aria-hidden="true">/</span> cloud <span class="sep" aria-hidden="true">/</span> server <span class="sep" aria-hidden="true">/</span> wifi <span class="sep" aria-hidden="true">/</span> battery <span class="sep" aria-hidden="true">/</span> gear <span class="sep" aria-hidden="true">/</span> lightning <span class="sep" aria-hidden="true">/</span> sun <span class="sep" aria-hidden="true">/</span> wind turbine <span class="sep" aria-hidden="true">/</span> solar panel <span class="sep" aria-hidden="true">/</span> flame <span class="sep" aria-hidden="true">/</span> oil barrel <span class="sep" aria-hidden="true">/</span> water drop <span class="sep" aria-hidden="true">/</span> leaf <span class="sep" aria-hidden="true">/</span> plant <span class="sep" aria-hidden="true">/</span> thermometer <span class="sep" aria-hidden="true">/</span> wave <span class="sep" aria-hidden="true">/</span> umbrella <span class="sep" aria-hidden="true">/</span> meal <span class="sep" aria-hidden="true">/</span> cup <span class="sep" aria-hidden="true">/</span> apple <span class="sep" aria-hidden="true">/</span> ball <span class="sep" aria-hidden="true">/</span> dumbbell <span class="sep" aria-hidden="true">/</span> medal <span class="sep" aria-hidden="true">/</span> stopwatch <span class="sep" aria-hidden="true">/</span> bicycle <span class="sep" aria-hidden="true">/</span> plane <span class="sep" aria-hidden="true">/</span> ship <span class="sep" aria-hidden="true">/</span> suitcase <span class="sep" aria-hidden="true">/</span> map pin <span class="sep" aria-hidden="true">/</span> compass <span class="sep" aria-hidden="true">/</span> anchor <span class="sep" aria-hidden="true">/</span> crown <span class="sep" aria-hidden="true">/</span> pyramid <span class="sep" aria-hidden="true">/</span> shield <span class="sep" aria-hidden="true">/</span> scroll <span class="sep" aria-hidden="true">/</span> gavel <span class="sep" aria-hidden="true">/</span> graduation cap <span class="sep" aria-hidden="true">/</span> pencil <span class="sep" aria-hidden="true">/</span> piggy bank <span class="sep" aria-hidden="true">/</span> credit card <span class="sep" aria-hidden="true">/</span> cart <span class="sep" aria-hidden="true">/</span> shopping bag <span class="sep" aria-hidden="true">/</span> crypto coin <span class="sep" aria-hidden="true">/</span> trend up <span class="sep" aria-hidden="true">/</span> trend down <span class="sep" aria-hidden="true">/</span> megaphone <span class="sep" aria-hidden="true">/</span> camera <span class="sep" aria-hidden="true">/</span> music note <span class="sep" aria-hidden="true">/</span> play button <span class="sep" aria-hidden="true">/</span> newspaper <span class="sep" aria-hidden="true">/</span> tv <span class="sep" aria-hidden="true">/</span> ballot box <span class="sep" aria-hidden="true">/</span> house <span class="sep" aria-hidden="true">/</span> bed <span class="sep" aria-hidden="true">/</span> puzzle <span class="sep" aria-hidden="true">/</span> chain <span class="sep" aria-hidden="true">/</span> bridge <span class="sep" aria-hidden="true">/</span> brick wall <span class="sep" aria-hidden="true">/</span> magnet <span class="sep" aria-hidden="true">/</span> gift <span class="sep" aria-hidden="true">/</span> dice <span class="sep" aria-hidden="true">/</span> ticket <span class="sep" aria-hidden="true">/</span> eye <span class="sep" aria-hidden="true">/</span> chess pawn <span class="sep" aria-hidden="true">/</span> clipboard <span class="sep" aria-hidden="true">/</span> hammer</p>
+        <h3>And the cast</h3>
+        <p>Stick-figure characters that walk, point, think, celebrate and react, plus charts, timelines, comparisons and flow diagrams built from your numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="edit-h">
+    <div class="wrap split">
+      <div class="formats rise">
+        <div class="wide">
+          <div class="frame"><div class="screen"><video data-loop muted loop playsinline preload="none" poster="media/history.jpg" src="media/history.mp4" aria-label="History demo, landscape 16:9"></video></div></div>
+          <p class="fmt-label">16:9 for YouTube</p>
+        </div>
+        <div class="tall-wrap">
+          <div class="frame"><div class="screen tall"><video data-loop muted loop playsinline preload="none" poster="media/ai.jpg" src="media/ai.mp4" aria-label="AI demo, vertical 9:16"></video></div></div>
+          <p class="fmt-label">9:16 for Shorts, Reels, TikTok</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="h2 rise" id="edit-h">The first draft is instant. Every frame is yours.</h2>
+        <ul class="list">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h10"/></svg><span><strong>A real timeline.</strong> Visual, text, camera, sound, captions, voice and music tracks. Trim, split, snap to words.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13 3.5A6 6 0 1 0 14 8"/><path d="M13.5 1.5v2.5H11"/></svg><span><strong>Regenerate one scene.</strong> Nine ways to redraw a scene without touching the rest.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M4 9.5h3M9 9.5h3"/></svg><span><strong>Word-by-word captions.</strong> Burned in, or exported as SRT and VTT.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 11V5M5 13V3M8 10V6M11 12V4M14 9V7"/></svg><span><strong>Music and sound effects.</strong> Mixed under your voice, with automatic ducking.</span></li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M2 6h12M6 14V6"/></svg><span><strong>Export up to 4K.</strong> 16:9, 9:16, 1:1 or custom, 24 to 60 fps, H.264, H.265 or VP9.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="local-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2 rise" id="local-h">Nothing leaves your computer.</h2>
+        <p class="lede rise" style="--d:1">No uploads, no render queue in someone else's cloud, no credits running out mid-video.</p>
+      </div>
+      <div class="local rise">
+        <div>
+          <svg class="draw" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="34" height="22" rx="2"/><path d="M15 36h14M22 30v6"/><path d="M17 19l4 4 7-8"/></svg>
+          <h3 class="h3">Your voice stays private</h3>
+          <p>Transcription, planning and rendering all run on your PC. Your scripts and recordings are never sent anywhere.</p>
+        </div>
+        <div>
+          <svg class="draw" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="15"/><path d="M22 13v9l6 4"/></svg>
+          <h3 class="h3">No queue, no credits</h3>
+          <p>Render as many videos as you like, as often as you like. A short video renders in seconds to minutes, depending on your machine.</p>
+        </div>
+        <div>
+          <svg class="draw" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="19" width="26" height="18" rx="2"/><path d="M15 19v-5a7 7 0 0 1 14 0v5"/><path d="M22 26v4"/></svg>
+          <h3 class="h3">Pay once, keep it</h3>
+          <p>One license key for up to two of your computers. The app checks it online once a day and keeps working offline for 14 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing" aria-labelledby="price-h">
+    <div class="wrap price-wrap">
+      <div>
+        <h2 class="h2 rise" id="price-h">One price. Yours to keep.</h2>
+        <div class="big-price rise num" style="--d:1;margin-top:2rem" aria-label="25 US dollars, one-time"><sup>$</sup>25</div>
+        <p class="price-note rise" style="--d:2">One-time payment. Taxes are worked out at checkout.</p>
+      </div>
+      <div class="rise" style="--d:1">
+        <table class="compare">
+          <caption class="sr">Free trial compared with the full license</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Free trial</th><th scope="col">License</th></tr></thead>
+          <tbody>
+            <tr><td>Every feature in the app</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Export resolution</td><td>Up to 720p</td><td>Up to 4K</td></tr>
+            <tr><td>Watermark</td><td>Yes</td><td>None</td></tr>
+            <tr><td>Computers</td><td>Any</td><td>2 per key</td></tr>
+            <tr><td>Price</td><td>Free</td><td class="num">$25 once</td></tr>
+          </tbody>
+        </table>
+        <div class="compare-ctas">
+          <a class="btn buy" data-link="checkout" href="#pricing">Buy the license <span class="price">$25</span></a>
+          <a class="btn" href="download.html">Download the free trial</a>
+        </div>
+        <p class="fine">Payments are handled by Polar, our merchant of record. Your license key is in your Polar customer portal right after checkout; your order email links to it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2 rise" id="faq-h">Questions</h2></div>
+      <div class="faq">
+        <details><summary>What do I need to run it?</summary><p>A 64-bit Windows 10 or 11 PC and FFmpeg (the app shows you how to install it in one line). For automatic transcription you also need Python with faster-whisper. An NVIDIA GPU makes it faster, but it isn't needed.</p></details>
+        <details><summary>Do I need my own voiceover?</summary><p>Yes. Script Motion Studio animates your recording; it doesn't generate a voice. Record it yourself or use any text-to-speech tool, then drop the audio file in.</p></details>
+        <details><summary>Can I use the videos commercially?</summary><p>Yes. Videos you make are yours to publish and monetize on YouTube, TikTok, Instagram or anywhere else.</p></details>
+        <details><summary>Is there a Mac version?</summary><p>Not yet. The app is Windows-only for now.</p></details>
+        <details><summary>How does the free trial work?</summary><p>Download the app and use everything. Exports are capped at 720p and carry a small watermark until you enter a license key in Settings. Nothing to reinstall.</p></details>
+        <details><summary>I got a new computer. What happens to my key?</summary><p>Each key works on two computers at once. Free a seat in Settings → License → Deactivate, or from your <a data-link="portal" href="#">Polar customer portal</a>, then activate on the new PC.</p></details>
+        <details><summary>Does it need the internet?</summary><p>Only to activate your key and for a short license check once a day. If you're offline, the app keeps working for 14 days. Your videos are made entirely offline.</p></details>
+        <details><summary>I lost my license key.</summary><p>Open your <a data-link="portal" href="#">Polar customer portal</a> and sign in with the email you bought with. Your key is listed there.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <svg class="draw close-art" viewBox="0 0 560 120" fill="none" stroke="#f3f1ec" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M10 104h540"/>
+        <circle cx="280" cy="34" r="11"/>
+        <path d="M280 45v30M280 75l-12 29M280 75l12 29M280 56l-16 10M280 56l20-14"/>
+        <path d="M330 30h70M345 44h55M360 58h40" stroke="#ffc94d"/>
+      </svg>
+      <h2 class="display" id="close-h">Write it. Say it.<br>Watch it draw.</h2>
+      <div class="ctas">
+        <a class="btn buy" data-link="checkout" href="#pricing">Buy once <span class="price">$25</span></a>
+        <a class="btn" href="download.html">Try it free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Motion Studio</span>
+    <nav aria-label="Footer">
+      <a href="download.html">Download</a>
+      <a data-link="portal" href="#">Manage license</a>
+      <a data-link="support" href="#">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/MotionstudioHD">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
