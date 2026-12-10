@@ -4,5 +4,5 @@ window.SMS_CONFIG = {
   checkout: '', // Polar checkout link, e.g. https://buy.polar.sh/polar_cl_...
   download: 'https://github.com/MotionstudioHD/script-motion-studio/releases/latest', // installer download (GitHub Releases)
   portal: 'https://polar.sh/motionstudiohd/portal', // where buyers find and manage their license key
-  support: '', // support email address, e.g. support@yourdomain.com
+  support: 'senditmocap@gmail.com', // support email address
 };
