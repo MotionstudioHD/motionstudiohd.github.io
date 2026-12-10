@@ -54,17 +54,30 @@
   let spans = [];
   let current = tabs[0]?.dataset.id;
 
+  // Long scripts: show only the sentence being spoken and the one after it.
+  let sents = [];
   const renderScript = (id) => {
     const list = words[id] || [];
     scriptEl.textContent = '';
+    sents = [];
+    let cur = null;
     spans = list.map((w, i) => {
-      if (i > 0 && !attaches(w.w)) scriptEl.append(' ');
-      const s = document.createElement('span');
-      s.className = 'w';
-      s.textContent = w.w;
-      scriptEl.append(s);
-      return { el: s, s: w.s, e: w.e };
+      if (!cur) { cur = document.createElement('span'); cur.className = 'sent'; scriptEl.append(cur); sents.push({ el: cur, s: w.s, e: w.e }); }
+      else if (!attaches(w.w)) cur.append(' ');
+      const sp = document.createElement('span');
+      sp.className = 'w';
+      sp.textContent = w.w;
+      cur.append(sp);
+      sents[sents.length - 1].e = w.e;
+      if (/[.!?]["'”’)]?$/.test(w.w)) { cur.append(' '); cur = null; }
+      return { el: sp, s: w.s, e: w.e };
     });
+  };
+  const showSentences = (t) => {
+    if (!sents.length) return;
+    let i = sents.findIndex((x) => t < x.e + 0.12);
+    if (i < 0) i = sents.length - 1;
+    sents.forEach((x, k) => x.el.classList.toggle('show', k === i || k === i + 1));
   };
 
   const select = (id, play = true) => {
@@ -82,6 +95,7 @@
       sp.el.classList.toggle('now', t >= sp.s && t < sp.e + 0.12);
       sp.el.classList.toggle('said', t >= sp.e + 0.12);
     }
+    showSentences(t);
     if (bar && video.duration) bar.style.width = `${(t / video.duration) * 100}%`;
     if (!video.paused) requestAnimationFrame(tick);
   };
